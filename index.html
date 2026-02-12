@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ábreme ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:pink;
+    font-family:Arial;
+    flex-direction:column;
+    text-align:center;
+    margin:0;
+}
+
+.title{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+    max-width:500px;
+}
+
+.container{
+    display:flex;
+    gap:20px;
+}
+
+.option{
+    width:100px;
+    height:100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    border-radius:10px;
+    color:white;
+}
+
+#yes{ background:green; }
+#no{ background:red; }
+
+.message{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+    display:none;
+    max-width:500px;
+}
+
+.emoji{
+    font-size:80px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title" id="mainText">
+Hola morcito 💕 ¿Te gustaría salir conmigo este San Valentín?
+<br><br>
+Tienes total libertad de decir que no 😌
+</div>
+
+<div class="container" id="buttons">
+<div class="option" id="yes">Sí</div>
+<div class="option" id="no">No</div>
+</div>
+
+<div class="message" id="message"></div>
+<div class="emoji" id="emoji">🐷</div>
+
+<script>
+var yesButton = document.getElementById("yes");
+var noButton = document.getElementById("no");
+var message = document.getElementById("message");
+var mainText = document.getElementById("mainText");
+var buttons = document.getElementById("buttons");
+var emoji = document.getElementById("emoji");
+
+var size = 100;
+var stage = 1;
+
+var noIndex1 = 0;
+var noIndex2 = 0;
+var messageIndex2 = 0;
+
+var noMessagesStage1 = [
+"¿Segura? 🤨",
+"¿Segura segura? 🤔",
+"¿Pero completamente segura? 🧐",
+"Piénsalo bien… 😏"
+];
+
+var noMessagesStage2 = [
+"¿Cómo que no? 😅",
+"No se vale dudar ahora 😌",
+"Ya casi confirmas 😏",
+"Mira que estoy anotando la cita 📝",
+"Última oportunidad antes de oficializar 😌"
+];
+
+var bottomMessagesStage2 = [
+"Estoy preparado emocionalmente para tu 'sí' 😎",
+"No se vale echarse para atrás ahora 😌",
+"No te noto muy convencida 🤨",
+"¿Cómo le vas a decir que no al amor de tu vida? 😏",
+"Te estás resistiendo pero sé que quieres 😌"
+];
+
+yesButton.onclick = function(){
+
+    if(stage == 1){
+
+        message.style.display = "block";
+        message.innerHTML = "Sabía que no podías resistirte 😌❤️";
+
+        mainText.innerHTML =
+        "Ahora que dijiste que sí 😏💕<br><br>" +
+        "¿Me apartas una cita para el domingo 15 de febrero desde las 10:00 a.m.?";
+
+        // 🔁 REINICIAR BOTONES
+        yesButton.innerHTML = "Sí";
+        noButton.innerHTML = "No";
+
+        size = 100;
+        yesButton.style.width = "100px";
+        yesButton.style.height = "100px";
+        yesButton.style.fontSize = "18px";
+
+        noIndex2 = 0;
+        messageIndex2 = 0;
+
+        stage = 2;
+
+    }else{
+
+        mainText.style.display = "none";
+        buttons.style.display = "none";
+
+        message.style.display = "block";
+        message.innerHTML =
+        "Perfecto 😎✨ Entonces queda oficialmente agendada nuestra cita el domingo 15 desde las 10:00 a.m. 💘<br><br>" +
+        "Prepárate para pasarla increíble conmigo.";
+
+        emoji.innerHTML = "🐷";
+    }
+};
+
+noButton.onclick = function(){
+
+    size += 20;
+    yesButton.style.width = size + "px";
+    yesButton.style.height = size + "px";
+    yesButton.style.fontSize = (size/5) + "px";
+
+    if(stage == 1){
+
+        if(noIndex1 < noMessagesStage1.length){
+            noButton.innerHTML = noMessagesStage1[noIndex1];
+            noIndex1++;
+        }
+
+    }else if(stage == 2){
+
+        if(noIndex2 < noMessagesStage2.length){
+            noButton.innerHTML = noMessagesStage2[noIndex2];
+            noIndex2++;
+        }
+
+        if(messageIndex2 < bottomMessagesStage2.length){
+            message.style.display = "block";
+            message.innerHTML = bottomMessagesStage2[messageIndex2];
+            messageIndex2++;
+        }
+    }
+};
+</script>
+
+</body>
+</html>
